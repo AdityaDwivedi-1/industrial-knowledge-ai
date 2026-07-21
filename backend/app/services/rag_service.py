@@ -1,7 +1,7 @@
 import os
 
-from groq import Groq
 from dotenv import load_dotenv
+from groq import Groq
 
 from app.services.search_service import search_documents
 
@@ -14,14 +14,16 @@ client = Groq(
 
 def generate_answer(question: str):
 
-    # Retrieve relevant chunks
     results = search_documents(question)
 
     if not results:
-        return "I could not find any relevant information in the uploaded documents."
+        return {
+            "answer": "I could not find any relevant information in the uploaded documents.",
+            "sources": []
+        }
 
     context = "\n\n".join(
-        [item["chunk"] for item in results]
+        item["chunk"] for item in results
     )
 
     prompt = f"""
@@ -41,6 +43,7 @@ Question:
 
     response = client.chat.completions.create(
         model="llama-3.3-70b-versatile",
+        temperature=0.2,
         messages=[
             {
                 "role": "system",
@@ -50,8 +53,16 @@ Question:
                 "role": "user",
                 "content": prompt
             }
-        ],
-        temperature=0.2
+        ]
     )
 
-    return response.choices[0].message.content
+    return {
+        "answer": response.choices[0].message.content,
+        "sources": [
+            {
+                "document": item["source"],
+                "chunk": item["chunk_number"]
+            }
+            for item in results
+        ]
+    }
