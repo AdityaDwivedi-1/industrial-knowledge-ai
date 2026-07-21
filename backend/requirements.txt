@@ -1,0 +1,60 @@
+# FastAPI
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+pydantic
+pydantic-settings
+
+# Database
+sqlalchemy
+psycopg2-binary
+alembic
+
+# Vector Database
+chromadb
+
+# Embeddings
+sentence-transformers
+
+# LangChain
+langchain
+langchain-community
+langchain-core
+langchain-text-splitters
+
+# PDF Processing
+pymupdf
+pypdf
+
+# AI APIs
+openai
+groq
+
+# HTTP
+httpx
+requests
+
+# Neo4j
+neo4j
+
+# Data Processing
+numpy
+pandas
+
+# Logging
+loguru
+
+# Environment & Utilities
+python-jose[cryptography]
+passlib[bcrypt]
+
+# Validation
+email-validator
+
+# Testing
+pytest
+
+# Optional (OCR)
+pillow
+easyocr
