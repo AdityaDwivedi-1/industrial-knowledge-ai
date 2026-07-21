@@ -34,7 +34,4 @@ def ask_ai(request: QuestionRequest):
 
     answer = generate_answer(request.question)
 
-    return {
-        "question": request.question,
-        "answer": answer
-    }
+    return answer

@@ -1,60 +1,65 @@
-# FastAPI
-fastapi
-uvicorn[standard]
-python-multipart
-python-dotenv
-pydantic
-pydantic-settings
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
+python-multipart==0.0.20
+python-dotenv==1.1.1
+pydantic==2.11.7
 
-# Database
-sqlalchemy
-psycopg2-binary
-alembic
+chromadb==1.0.15
 
-# Vector Database
-chromadb
-
+# ==========================
 # Embeddings
-sentence-transformers
+# ==========================
+sentence-transformers==5.0.0
 
+# ==========================
 # LangChain
-langchain
-langchain-community
-langchain-core
-langchain-text-splitters
+# ==========================
+langchain==0.3.27
+langchain-community==0.3.27
+langchain-core==0.3.72
+langchain-text-splitters==0.3.9
 
+# ==========================
 # PDF Processing
-pymupdf
-pypdf
+# ==========================
+pymupdf==1.26.3
+pypdf==5.9.0
 
-# AI APIs
-openai
-groq
+# ==========================
+# AI
+# ==========================
+groq==0.31.0
+openai==1.98.0
 
-# HTTP
-httpx
-requests
-
+# ==========================
 # Neo4j
-neo4j
+# ==========================
+neo4j==5.28.2
 
+# ==========================
+# HTTP
+# ==========================
+requests==2.32.4
+httpx==0.28.1
+
+# ==========================
 # Data Processing
-numpy
-pandas
+# ==========================
+numpy==2.3.2
+pandas==2.3.1
 
+# ==========================
 # Logging
-loguru
+# ==========================
+loguru==0.7.3
 
-# Environment & Utilities
-python-jose[cryptography]
-passlib[bcrypt]
+# ==========================
+# Optional OCR
+# ==========================
+pillow==11.3.0
+easyocr==1.7.2
 
-# Validation
-email-validator
-
+# ==========================
 # Testing
-pytest
-
-# Optional (OCR)
-pillow
-easyocr
+# ==========================
+pytest==8.4.1
