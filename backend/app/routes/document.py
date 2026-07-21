@@ -1,4 +1,5 @@
 from fastapi import APIRouter, UploadFile, File
+from app.services.embedding_service import store_chunks
 import os
 import shutil
 
@@ -28,10 +29,11 @@ async def upload_document(file: UploadFile = File(...)):
 
     # Step 3: Generate metadata
     metadata = create_metadata(file.filename, chunks)
+    stored = store_chunks(chunks, metadata)
 
     return {
-        "filename": file.filename,
-        "status": "processed",
-        "total_chunks": len(chunks),
-        "metadata": metadata
-    }
+    "filename": file.filename,
+    "status": "indexed",
+    "chunks": len(chunks),
+    "stored": stored
+}
