@@ -1,3 +1,5 @@
+import { Home } from "lucide-react";
+import { Link } from "react-router-dom";
 import {
   LayoutDashboard,
   MessageSquareText,
@@ -33,6 +35,8 @@ export default function Sidebar({ active, onNavigate, onLogout }) {
         </p>
       </div>
 
+
+      
       <nav className="flex-1 px-3 py-4 space-y-1">
         {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
           const isActive = active === id;
